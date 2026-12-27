@@ -21,10 +21,6 @@ public class ParcelBox<T extends Parcel> {
     }
 
 
-    public int getMaxBoxWeight() {
-        return maxBoxWeight;
-    }
-
     public int getCurrentBoxWeight() {
         int currentBoxWeight = 0;
         for(T parcel : parcels) {
