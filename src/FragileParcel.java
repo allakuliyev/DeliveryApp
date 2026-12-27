@@ -1,4 +1,6 @@
-public class FragileParcel extends Parcel {
+
+
+public class FragileParcel extends Parcel implements Trackable {
 
     public FragileParcel(int weight, String description, String deliveryAddress, int sendDay) {
         super(weight, description, deliveryAddress, sendDay, 4);
@@ -10,5 +12,8 @@ public class FragileParcel extends Parcel {
         super.packageItem();
     }
 
-
+    @Override
+    public void reportStatus(String newLocation) {
+        System.out.println("Хрупкая посылка " + description + " изменила местоположение на " + newLocation);
+    }
 }
