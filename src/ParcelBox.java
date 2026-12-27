@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class ParcelBox<T extends Parcel> {
-    private ArrayList<T> parcels = new ArrayList<>();
+    private final ArrayList<T> parcels = new ArrayList<>();
     private final int maxBoxWeight;
 
     public ParcelBox(int sizeOfParcelBox) {
@@ -17,9 +17,8 @@ public class ParcelBox<T extends Parcel> {
         }
     }
     public ArrayList<T> getAllParcels() {
-        return parcels;
+        return new ArrayList<>(parcels);
     }
-
 
     public int getCurrentBoxWeight() {
         int currentBoxWeight = 0;

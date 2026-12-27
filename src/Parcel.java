@@ -1,9 +1,9 @@
 public abstract class Parcel {
-    protected int weight;
-    protected String description;
-    protected String deliveryAddress;
-    protected int sendDay;
-    protected int deliveryCost;
+    private int weight;
+    private String description;
+    private String deliveryAddress;
+    private int sendDay;
+    private final int deliveryCost;
 
     public Parcel(int weight, String description, String deliveryAddress, int sendDay, int deliveryCost) {
         this.weight = weight;

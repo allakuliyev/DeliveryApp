@@ -7,8 +7,8 @@ public class DeliveryApp {
     private static final Scanner scanner = new Scanner(System.in);
     private static final List<Parcel> allParcels = new ArrayList<>();
     private static final ParcelBox<Parcel> allStandardParcels = new ParcelBox<>(30);
-    private static final ParcelBox<Parcel> allFragileParcels = new ParcelBox<>(30);;
-    private static final ParcelBox<Parcel> allPerishableParcels = new ParcelBox<>(30);;
+    private static final ParcelBox<Parcel> allFragileParcels = new ParcelBox<>(30);
+    private static final ParcelBox<Parcel> allPerishableParcels = new ParcelBox<>(30);
 
     public static void main(String[] args) {
         boolean running = true;
@@ -29,6 +29,7 @@ public class DeliveryApp {
                 case 4:
                     String typeOfParcel = typeMenu();
                     showSelectedParcelBox(typeOfParcel);
+                    break;
                 case 0:
                     running = false;
                     break;
@@ -103,7 +104,7 @@ public class DeliveryApp {
         // Посчитать общую стоимость всех доставок и вывести на экран
         int totalCost = 0;
         for (Parcel p : allParcels) {
-            totalCost += p.deliveryCost;
+            totalCost += p.calculateDeliveryCost();
         }
         System.out.println("Общая стоимость всех доставок: " + totalCost);
     }
