@@ -8,14 +8,17 @@ public class ParcelBox<T extends Parcel> {
         this.maxBoxWeight = sizeOfParcelBox;
     }
 
-    public void addParcels(T newParcel) {
+    public boolean addParcelToBox(T newParcel) {
         if (getCurrentBoxWeight() + newParcel.getWeight() > maxBoxWeight) {
             System.out.println("Превышен максимальный вес");
+            return false;
         } else  {
             parcels.add(newParcel);
             System.out.println("Посылка добавлена");
+            return true;
         }
     }
+
     public ArrayList<T> getAllParcels() {
         return new ArrayList<>(parcels);
     }
@@ -26,5 +29,9 @@ public class ParcelBox<T extends Parcel> {
             currentBoxWeight += parcel.getWeight();
         }
         return currentBoxWeight;
+    }
+
+    public int getMaxBoxWeight() {
+        return maxBoxWeight;
     }
 }
